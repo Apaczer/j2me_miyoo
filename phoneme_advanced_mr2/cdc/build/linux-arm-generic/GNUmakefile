@@ -53,7 +53,7 @@ ASM_ARCH_FLAGS		=
 # might seem like the right thing to do for an xscale target. However, there
 # was at least one case where -mcpu=xscale was already the default, and
 # using -mcpu=xscale caused a change in the ABI and broke things.
-CC_ARCH_FLAGS		= -Os -D__GLIBC__ -D_LFS_LARGEFILE -D_GNU_SOURCE -I/opt/buildroot-bittboy/output/build/linux-headers-4.14.139/arch/arm/include/
+CC_ARCH_FLAGS		= -Os -D_LFS_LARGEFILE -D_GNU_SOURCE
 
 # CC_ARCH_FLAGS_FDLIB: Mostly used to fix fdlibm correctness problems.
 # Some platforms require -ffloat-store or other options in order to
@@ -111,8 +111,8 @@ CVM_JIT_USE_FP_HARDWARE ?= false
 #
 #    CVM_TARGET_TOOLS_PREFIX=/opt/arm-linux/bin/arm-linux-
 #CVM_TARGET_TOOLS_PREFIX=/opt/arm-linux/bin/arm-linux-
-#CVM_TARGET_TOOLS_PREFIX=/opt/buildroot-bittboy/output/host/bin/arm-buildroot-linux-musleabi-
-CVM_TARGET_TOOLS_PREFIX=/opt/buildroot-bittboy/output/host/bin/arm-buildroot-linux-uclibcgnueabi-
+#CVM_TARGET_TOOLS_PREFIX=/opt/miyoo/bin/arm-miyoo-linux-musleabi-
+CVM_TARGET_TOOLS_PREFIX=/opt/miyoo/bin/arm-linux-
 
 #
 # Here are a number of common settings you may need or want to use on ARM.

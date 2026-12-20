@@ -74,7 +74,10 @@ MICROBACKEND_JAR=${JAR_DIST_HOME}/microbackend.jar
 NOKIA_JAR=${JAR_DIST_HOME}/nokia.jar
 
 # CC
-CC='/opt/buildroot-bittboy/output/host/bin/arm-buildroot-linux-uclibcgnueabi-gcc'
+CROSS_COMPILE="/opt/miyoo/bin/arm-linux-"
+CC=${CROSS_COMPILE}gcc
+SYSROOT="$(${CC} --print-sysroot)"
+CC="/opt/miyoo/bin/arm-linux-gcc"
 
 
 # External library dependencies
@@ -86,7 +89,7 @@ MIDPATH_JAR=$JAR_DIST_HOME/midpath.jar
 
 # Default include headers location (CC syntax)
 JNI_INCLUDE=-I${DIST_HOME}/../classpath-0.99/include
-SDL_INCLUDE='-I/opt/buildroot-bittboy/output/host/arm-buildroot-linux-uclibcgnueabi/sysroot/usr/include/SDL -I/opt/buildroot-bittboy/output/host/arm-buildroot-linux-uclibcgnueabi/sysroot/usr/include'
+SDL_INCLUDE="$(${SYSROOT}/usr/bin/sdl-config --cflags)"
 
 
 # JNI library defaults (those variables must exist and have a non-empty value)

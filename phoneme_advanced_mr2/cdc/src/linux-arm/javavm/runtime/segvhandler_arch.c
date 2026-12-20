@@ -43,7 +43,7 @@
 #include <asm/types.h>
 /* avoid conflicting ucontext definitions */
 #define ucontext asm_ucontext
-#include <asm/ucontext.h>
+#include <asm-generic/ucontext.h>
 #include <unistd.h>
 
 #define MAXSIGNUM 32

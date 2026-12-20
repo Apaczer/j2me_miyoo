@@ -66,6 +66,35 @@ final class NokiaToneMidi {
             for (int repeat=0;repeat<=loops;repeat++) {bit=resume;for(int i=0;i<count;i++)instruction();}
         }
     }
+    private static double log(double x) {
+        if (x <= 0.0) {
+            return Double.NaN;
+        }
+        // Normalize x into [0.5, 1.5] using powers of e (approx 2.718281828459045)
+        int exp = 0;
+        while (x > 1.5) {
+            x /= 2.718281828459045;
+            exp++;
+        }
+        while (x < 0.5) {
+            x *= 2.718281828459045;
+            exp--;
+        }
+        // Taylor series around 1: ln(1 + y) = y - y^2/2 + y^3/3 - ...
+        double y = x - 1.0;
+        double sum = 0.0;
+        double term = y;
+        for (int i = 1; i <= 20; i++) {
+            if ((i & 1) == 1) {
+                sum += term / i;
+            } else {
+                sum -= term / i;
+            }
+            term *= y;
+        }
+        return sum + exp;
+    }
+
     private byte[] convert() throws IOException {
         int commands=bits(8);
         if (commands==0) throw new IOException("OTT sem comandos");
@@ -94,8 +123,8 @@ final class NokiaToneMidi {
     }
     static byte[] singleTone(int frequency,long duration) throws IOException {
         if (frequency<=0 || duration<=0 || duration>60000) throw new IOException("Tom inválido");
-        int note=(int)(69+12*Math.log(frequency/440.0)/Math.log(2)+0.5);
-        if (note<0) note=0;if (note>127) note=127;
+	int note=(int)(69+12*log(frequency/440.0)/0.6931471805599453+0.5);
+	if (note<0) note=0;if (note>127) note=127;
         NokiaToneMidi out=new NokiaToneMidi(new byte[0]);out.event(0xc0,80,-1);out.event(0x90,note,100);
         out.pending=(int)(duration*96/500);if(out.pending<1)out.pending=1;out.event(0x80,note,0);
         out.track.write(0);out.track.write(0xff);out.track.write(0x2f);out.track.write(0);

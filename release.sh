@@ -4,7 +4,6 @@
 rm -rf release
 mkdir release
 mkdir release/j2me_miyoo
-mkdir release/menu
 
 mkdir release/j2me_miyoo/jvm
 cp -r phoneme_advanced_mr2/cdc/build/linux-arm-generic/bin release/j2me_miyoo/jvm/
@@ -24,8 +23,9 @@ done
 
 cp -r midpath/bin/ release/j2me_miyoo/
 cp -r midpath/configuration/ release/j2me_miyoo/
-cp ./j2me_miyoo release/menu
 cp ./icon.png release/j2me_miyoo/
 cp ./INSTALL.txt release
-cd release
-zip j2me_miyoo.zip -r *
+#cd release
+#zip j2me_miyoo.zip -r *
+touch release/j2me-miyoo
+gm2xpkg -i pkg.cfg

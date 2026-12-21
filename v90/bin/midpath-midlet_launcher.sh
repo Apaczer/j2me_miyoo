@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Modify the next line to change the JVM
-JAVA_CMD=/mnt/emus/bittboy-j2me/jvm/bin/cvm
+JAVA_CMD=/mnt/emus/j2me_miyoo/jvm/bin/cvm
 
 if [ -z "$MIDPATH_HOME" ]; then
   MIDPATH_HOME=$(pwd)/..

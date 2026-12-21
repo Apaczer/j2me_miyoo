@@ -75,8 +75,8 @@ ou travamentos.
 INSTALAÇÃO
 
 1. Desligue o V90 e faça backup do cartão de memória.
-2. Copie a pasta completa bittboy-j2me/ para emus/ no cartão.
-3. Copie o atalho bittboy-j2me para gmenu2x/sections/emulators/.
+2. Copie a pasta completa j2me_miyoo/ para emus/ no cartão.
+3. Copie o atalho j2me_miyoo para gmenu2x/sections/emulators/.
 4. Crie a pasta roms/j2me/ e copie os jogos .jar para ela ou suas subpastas.
 5. Ejete o cartão com segurança, coloque-o no V90 e abra Bittboy J2ME na seção
    de emuladores para escolher um jogo.
@@ -84,21 +84,21 @@ INSTALAÇÃO
 Para atualizar uma instalação existente, faça backup dos arquivos antes de
 substituí-los. Os componentes principais ficam nos seguintes caminhos:
 
-  emus/bittboy-j2me/bin/midpath-midlet_launcher.sh — lançador, seleção de
+  emus/j2me_miyoo/bin/midpath-midlet_launcher.sh — lançador, seleção de
   resolução, direcional para 96x65 e registro das execuções.
 
-  emus/bittboy-j2me/dist/microbackend.jar — vídeo e entrada de controles.
+  emus/j2me_miyoo/dist/microbackend.jar — vídeo e entrada de controles.
 
-  emus/bittboy-j2me/dist/midpath.jar — execução dos jogos e componentes do
+  emus/j2me_miyoo/dist/midpath.jar — execução dos jogos e componentes do
   ambiente Java ME.
 
-  emus/bittboy-j2me/dist/nokia.jar — APIs e sons Nokia.
+  emus/j2me_miyoo/dist/nokia.jar — APIs e sons Nokia.
 
 
 REGISTROS E DIAGNÓSTICO
 
 Com o lançador que acumula execuções instalado, os registros ficam em
-emus/bittboy-j2me/bin/:
+emus/j2me_miyoo/bin/:
 
   j2me_err_log.txt — erros e avisos.
   j2me_std_log.txt — saída do emulador, vídeo, som e outras informações.

@@ -1,6 +1,6 @@
 Description:
  This is a emulator (runtime environment in fact) for Java 2 ME software (J2ME).
- It is compatibel with Bittboy (and PocketGo)
+ It is compatible with MiyooCFW devices
 
 Keys mapping:
  A =  (5) FIRE
@@ -17,11 +17,11 @@ Notes:
  - You may have to try several versions of a game to find a compatible version.
 
 Installation:
- 1. Copy the folder bittboy-j2me/ to emus/
+ 1. Copy the folder j2me_miyoo/ to emus/
 
- 2. Copy the file menu/bittboy-j2me to gmenu2x/sections/emulators/
+ 2. Copy the file menu/j2me_miyoo to gmenu2x/sections/emulators/
 
- 3. Create folder the main/roms/j2me
+ 3. Create folder the main/roms/JAVA
     (put jar files here)
 
 

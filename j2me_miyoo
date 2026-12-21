@@ -1,0 +1,6 @@
+title=Miyoo J2ME
+description=Java 2 ME
+icon=/mnt/emus/j2me_miyoo/icon.png
+exec=/mnt/emus/j2me_miyoo/bin/runjar.sh
+selectordir=/mnt/roms/JAVA
+

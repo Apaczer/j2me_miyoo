@@ -108,7 +108,7 @@ $(CVM_TBL_CC) $(CVM_TBL_CC_H) : $(CVM_JCS_SRCDIR)/tbl.y
 	@echo "bison $(CVM_TBL_CC)"
 	$(AT)$(BISON) --no-lines -d $(CVM_JCS_SRCDIR)/tbl.y -o $(CVM_TBL_CC)
 	@if [ ! -f $(CVM_TBL_CC_H) -a -f $(CVM_JCS_BUILDDIR)/tbl.hh ]; then \
-	    mv $(CVM_JCS_BUILDDIR)/tbl.hh $(CVM_TBL_CC_H); \
+	    cp $(CVM_JCS_BUILDDIR)/tbl.hh $(CVM_TBL_CC_H); \
 	fi
 
 $(CVM_JCS_BUILDDIR)/scan.cc: $(CVM_TBL_CC_H) $(CVM_JCS_SRCDIR)/scan.l

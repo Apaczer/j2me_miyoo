@@ -14,7 +14,7 @@ if [ $# -lt 2 ]; then
  exit 1
 fi
 
-# Guardar a identificação antes de qualquer shift nos argumentos.
+# Save identification before shifting any arguments.
 if [ "$1" = "-jar" ]; then
   LOG_TIPO=JAR
   LOG_ARQUIVO=$2
@@ -29,7 +29,7 @@ fi
 CP=$MIDPATH_HOME/dist/midpath.jar:$MIDPATH_HOME/configuration:$MIDPATH_HOME/dist/kxml2-2.3.0.jar:$MIDPATH_HOME/dist/microbackend.jar:$MIDPATH_HOME/dist/jlayerme-cldc.jar:$MIDPATH_HOME/dist/jorbis-cldc.jar:$MIDPATH_HOME/dist/escher-cldc.jar:$MIDPATH_HOME/dist/sdljava-cldc.jar:$MIDPATH_HOME/dist/avetanabt-cldc.jar:$MIDPATH_HOME/dist/jsr172-jaxp.jar:$MIDPATH_HOME/dist/jsr172-jaxrpc.jar:$MIDPATH_HOME/dist/jsr179-location.jar:$MIDPATH_HOME/dist/jsr184-m3g.jar:$MIDPATH_HOME/dist/jsr205-messaging.jar:$MIDPATH_HOME/dist/jsr226-svg-core.jar:$MIDPATH_HOME/dist/jsr226-svg-midp2.jar:$MIDPATH_HOME/dist/jsr239-opengles-core.jar:$MIDPATH_HOME/dist/jsr239-opengles-jgl.jar:$MIDPATH_HOME/dist/jsr239-opengles-nio.jar:$MIDPATH_HOME/dist/jgl-cldc.jar:$MIDPATH_HOME/dist/nokia.jar:$MIDPATH_HOME/dist/cldc1.1.jar
 
 
-# Perfil .res tem prioridade; depois procura resolução no nome do JAR.
+# Profile .res takes priority; otherwise look for resolution in the JAR filename.
 WIDTH=176
 HEIGHT=221
 resolution=
@@ -68,21 +68,21 @@ case "$resolution" in
   '') ;;
   *) echo "Perfil de resolução inválido; usando 176x221" >&2 ;;
 esac
-# Todos os jogos no perfil 96x65 usam 2/8/4/6, salvo [setas].
-DPAD=setas
+# All games in the 96x65 profile use 2/8/4/6, unless [arrows] is set.
+DPAD=arrows
 LOGKEYS=0
 if [ "$1" = "-jar" ] && [ "$WIDTH" = 96 ] && [ "$HEIGHT" = 65 ]; then
   DPAD=numerico
-  case "${2##*/}" in *'[setas]'*|*'[SETAS]'*) DPAD=setas ;; esac
+  case "${2##*/}" in *'[arrows]'*|*'[ARROWS]'*) DPAD=arrows ;; esac
 fi
 case "$2" in *'[log]'*|*'[LOG]'*) LOGKEYS=1 ;; esac
 MAXFPS=0
 if [ "$LOG_TIPO" = "JAR" ]; then
-  case "${LOG_ARQUIVO##*/}" in *15\ [fF][pP][sS]*) MAXFPS=15 ;; esac
+  case "${LOG_ARQUIVO##*/}" in *15[fF][pP][sS]*) MAXFPS=15 ;; esac
 fi
 JLP=$MIDPATH_HOME/dist
 CLASS=org.thenesis.midpath.main.MIDletLauncherSE
-# Identificar cada execução nos dois arquivos, preservando registros anteriores.
+# Identify each run in both log files, preserving previous 
 log_header() {
   printf '\n%s\n' '=== Identificação da execução J2ME ==='
   printf 'Tipo: %s\n' "$LOG_TIPO"
@@ -94,7 +94,7 @@ log_header() {
   if [ "$MAXFPS" = 15 ]; then printf 'Limite de apresentação: 15 FPS\n'; fi
   printf '%s\n\n' '=== Registro da execução ==='
 }
-# Preserve cada argumento, inclusive caminhos com espaços.
+# Preserve each argument, including paths with spaces.
 {
   log_header
   log_header >&2

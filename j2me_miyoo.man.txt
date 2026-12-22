@@ -1,0 +1,104 @@
+MIYOO J2ME
+
+DESCRIPTION
+
+Environment for running Java ME (.jar) games on the MiyooCFW.
+Based on Bittboy J2ME, it uses phoneME and MidPath. Some games may
+exhibit graphics, audio, control, or performance issues. If a game does not
+work properly, try another version built for a compatible phone.
+
+CONTROLS
+
+  Y      = 5 (action/FIRE in many games)
+  B      = 0
+  X      = *
+  A      = #
+  L1     = 1
+  R1     = 3
+  L2     = 7
+  R2     = 9
+  SELECT = left soft key
+  START  = right soft key
+  MENU   = exit game
+
+In games using the 96x65 profile, the D-pad sends the numbers 2, 8, 4, and 6
+(up, down, left, and right). In other profiles, it sends the arrow keys. To
+force arrow keys in a 96x65 game, add [arrows] to the JAR filename.
+
+In standard Java lists, the D-pad navigates through options and Y can select
+them.
+
+GAME RESOLUTION
+
+The resolution is detected from the JAR filename (avoid spaces). Examples:
+
+  My_game_96x65.jar
+  My_game_176x220.jar
+  My_game_320x240.jar
+
+The launcher recognizes 96x65, 128x128, 128x160, 176x208, 176x220, 176x221,
+208x208, 220x176, 240x240, 240x320, and 320x240. Use the appropriate
+resolution for your version of the game. Renaming the file does not change
+the contents of the JAR or convert a game to another resolution. Without a
+recognized resolution, the default is 176x221.
+
+96x65 games are scaled 3x to 288x195 and centered on the display screen.
+240x320 filename detection is available, though display at that resolution
+still needs confirmation on the console.
+
+Optionally, create a file next to the JAR with the same name plus .res, for
+example "My_game.jar.res", containing only 96x65 or another supported
+resolution. This file takes priority over the resolution in the filename.
+Remove or fix the .res file to go back to selecting the resolution via the
+JAR filename.
+
+15 FPS LIMIT
+
+To limit frame presentation, include "15FPS" in the JAR filename, for example
+"My_game_96x65_15FPS.jar". Remove the text to disable it. This option works
+at recognized resolutions. In games with an independent timer, the limit may
+reduce the frame rate without changing game speed. If a .jar.res file exists,
+rename it to match the JAR filename.
+
+SOUND AND COMPATIBILITY
+
+Sound depends on the CFW installation and configuration. The emulator has
+experimental support for Nokia OTT sounds in 96x65 games. Playback and
+timing may vary between games; the ending of some notes still needs
+verification. Some color Nokia games exhibit incomplete graphics or crashes.
+
+SHORT ASSETS DESCRIP.
+
+  emus/j2me_miyoo/bin/midpath-midlet_launcher.sh — launcher, resolution
+  selection, D-pad mapping for 96x65, and run logging.
+
+  emus/j2me_miyoo/dist/microbackend.jar — video and control input.
+
+  emus/j2me_miyoo/dist/midpath.jar — game execution and Java ME environment
+  components.
+
+  emus/j2me_miyoo/dist/nokia.jar — Nokia APIs and sounds.
+
+
+LOGS AND DIAGNOSTICS
+
+Be default logs are saved in emus/j2me_miyoo/bin/:
+
+  j2me_err_log.txt — errors and warnings.
+  j2me_std_log.txt — emulator output, video, sound, and other information.
+
+Both files accumulate multiple runs. Each run is identified by the JAR path
+and the chosen resolution. To start a clean log collection, close the emulator
+and delete both files before testing; they will be recreated. Since they grow
+with use, delete them periodically when no longer needed. In older versions of
+the launcher, logs may be overwritten when opening another game.
+
+In the standard log, for a 96x65 game, look for:
+
+  [V90 video] MIDlet=96x65 SDL=320x240
+  [V90 video] escala=3x output=288x195
+
+To log key events, add [log] to the JAR filename. The absence of exceptions
+in the log does not guarantee that a game is compatible.
+
+Original project: https://github.com/pthalin/bittboy-j2me

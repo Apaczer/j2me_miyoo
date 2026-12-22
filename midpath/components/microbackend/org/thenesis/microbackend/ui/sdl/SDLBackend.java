@@ -48,7 +48,8 @@ public class SDLBackend implements UIBackend {
     public static final int BITS_PER_PIXEL_16 = 16;
 
     private static final boolean NUMERIC_DPAD = "numerico".equals(System.getProperty("j2me.direcional"));
-    private static final boolean LIMIT_FPS_15 = "15".equals(System.getProperty("j2me.maxfps"));
+    private static final int MAX_FPS = parseMaxFps(System.getProperty("j2me.maxfps"));
+    private static final long FRAME_INTERVAL_MS = MAX_FPS > 0 ? (1000 + MAX_FPS / 2) / MAX_FPS : 0;
     private long lastFrameMillis = -1;
     private static final boolean LOG_KEYS = "1".equals(System.getProperty("j2me.logkeys"));
     private SDLSurface screenSurface;
@@ -89,18 +90,28 @@ public class SDLBackend implements UIBackend {
         this.listener = listener;
     }
 
+    private static int parseMaxFps(String value) {
+        if (value == null) return 0;
+        try {
+            int fps = Integer.parseInt(value.trim());
+            return fps > 0 ? fps : 0;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
     // Limit presentation on the rendering thread; games with independent
     // simulation timers may retain their original speed.
     private void paceFrame() {
-        if (!LIMIT_FPS_15) return;
+        if (FRAME_INTERVAL_MS <= 0) return;
         long now = System.currentTimeMillis();
         if (lastFrameMillis >= 0 && now >= lastFrameMillis) {
-            long left = 67 - (now - lastFrameMillis);
+            long left = FRAME_INTERVAL_MS - (now - lastFrameMillis);
             while (left > 0) {
                 try { Thread.sleep(left); } catch (InterruptedException e) { return; }
                 now = System.currentTimeMillis();
                 if (now < lastFrameMillis) break;
-                left = 67 - (now - lastFrameMillis);
+                left = FRAME_INTERVAL_MS - (now - lastFrameMillis);
             }
         }
         lastFrameMillis = System.currentTimeMillis();
@@ -165,7 +176,7 @@ public class SDLBackend implements UIBackend {
 
     public void open() throws IOException {
 
-        if (LIMIT_FPS_15) System.out.println("[V90 video] limite de apresentacao=15 FPS");
+        if (MAX_FPS > 0) System.out.println("[V90 video] limite de apresentacao=" + MAX_FPS + " FPS");
         long flags = videoMode.equalsIgnoreCase("HW") ? SDLVideo.SDL_HWSURFACE : SDLVideo.SDL_SWSURFACE;
 
         try {

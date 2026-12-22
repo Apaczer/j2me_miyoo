@@ -78,7 +78,13 @@ fi
 case "$2" in *'[log]'*|*'[LOG]'*) LOGKEYS=1 ;; esac
 MAXFPS=0
 if [ "$LOG_TIPO" = "JAR" ]; then
-  case "${LOG_ARQUIVO##*/}" in *15[fF][pP][sS]*) MAXFPS=15 ;; esac
+  case "${LOG_ARQUIVO##*/}" in
+    *15[fF][pP][sS]*) MAXFPS=15 ;;
+    *20[fF][pP][sS]*) MAXFPS=20 ;;
+    *30[fF][pP][sS]*) MAXFPS=30 ;;
+    *40[fF][pP][sS]*) MAXFPS=40 ;;
+    *60[fF][pP][sS]*) MAXFPS=60 ;;
+  esac
 fi
 JLP=$MIDPATH_HOME/dist
 CLASS=org.thenesis.midpath.main.MIDletLauncherSE
@@ -90,8 +96,8 @@ log_header() {
   if [ -n "$LOG_CLASSE" ]; then
     printf 'Classe MIDlet: %s\n' "$LOG_CLASSE"
   fi
-  printf 'Resolução selecionada: %sx%s\n' "$WIDTH" "$HEIGHT"
-  if [ "$MAXFPS" = 15 ]; then printf 'Limite de apresentação: 15 FPS\n'; fi
+  printf 'Resolution picked: %sx%s\n' "$WIDTH" "$HEIGHT"
+  if [ "$MAXFPS" -gt 0 ]; then printf 'Limit applied: %sfps\n' "$MAXFPS"; fi
   printf '%s\n\n' '=== Registro da execução ==='
 }
 # Preserve each argument, including paths with spaces.

@@ -52,13 +52,27 @@ resolution. This file takes priority over the resolution in the filename.
 Remove or fix the .res file to go back to selecting the resolution via the
 JAR filename.
 
-15 FPS LIMIT
+FPS LIMIT
 
-To limit frame presentation, include "15FPS" in the JAR filename, for example
-"My_game_96x65_15FPS.jar". Remove the text to disable it. This option works
+To limit frame presentation, include "15fps", "20fps", "30fps", "40fps", or
+"60fps" (case-insensitive, without space) in the JAR filename, for example
+"My_game_96x65_15fps.jar". Remove the text to disable it. This option works
 at recognized resolutions. In games with an independent timer, the limit may
 reduce the frame rate without changing game speed. If a .jar.res file exists,
 rename it to match the JAR filename.
+
+  - Uncapped (0, default): Best when a game has its own frame/simulation timer
+    or is already CPU-bound.
+  - 15fps: For older J2ME / 96x65 Nokia games whose speed is tied to frame
+    rate and run too fast uncapped.
+  - 20fps: Slightly smoother alternative to 15fps for early J2ME games that
+    still run too fast uncapped.
+  - 30fps: Good cap for smoother 2D games that still run too fast uncapped or
+    waste CPU/audio headroom when unthrottled.
+  - 40fps: Middle ground between 30fps and 60fps for games that benefit from
+    extra smoothness without running at full 60fps.
+  - 60fps: Matches a 60 Hz LCD refresh rate so games don't burn CPU/battery
+    rendering frames faster than the screen can show them.
 
 SOUND AND COMPATIBILITY
 

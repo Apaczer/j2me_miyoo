@@ -2,7 +2,7 @@
 
 ## Usage & Device installation
 
-See [INSTALL.txt](INSTALL.txt)
+See Miyoo's [manual](j2me_miyoo.man.txt)
 
 ## Building project
 

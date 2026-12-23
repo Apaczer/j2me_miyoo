@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/busybox sh
 
 # Modify the next line to change the JVM
 JAVA_CMD=/mnt/emus/j2me_miyoo/jvm/bin/cvm
@@ -29,15 +29,26 @@ fi
 CP=$MIDPATH_HOME/dist/midpath.jar:$MIDPATH_HOME/configuration:$MIDPATH_HOME/dist/kxml2-2.3.0.jar:$MIDPATH_HOME/dist/microbackend.jar:$MIDPATH_HOME/dist/jlayerme-cldc.jar:$MIDPATH_HOME/dist/jorbis-cldc.jar:$MIDPATH_HOME/dist/escher-cldc.jar:$MIDPATH_HOME/dist/sdljava-cldc.jar:$MIDPATH_HOME/dist/avetanabt-cldc.jar:$MIDPATH_HOME/dist/jsr172-jaxp.jar:$MIDPATH_HOME/dist/jsr172-jaxrpc.jar:$MIDPATH_HOME/dist/jsr179-location.jar:$MIDPATH_HOME/dist/jsr184-m3g.jar:$MIDPATH_HOME/dist/jsr205-messaging.jar:$MIDPATH_HOME/dist/jsr226-svg-core.jar:$MIDPATH_HOME/dist/jsr226-svg-midp2.jar:$MIDPATH_HOME/dist/jsr239-opengles-core.jar:$MIDPATH_HOME/dist/jsr239-opengles-jgl.jar:$MIDPATH_HOME/dist/jsr239-opengles-nio.jar:$MIDPATH_HOME/dist/jgl-cldc.jar:$MIDPATH_HOME/dist/nokia.jar:$MIDPATH_HOME/dist/cldc1.1.jar
 
 
-# Profile .res takes priority; otherwise look for resolution in the JAR filename.
+# Profile .cfg takes priority; otherwise look for resolution in the JAR filename.
 WIDTH=176
 HEIGHT=221
 resolution=
+cfg_fps=
 if [ "$1" = "-jar" ]; then
   CP="$CP:$2"
-  if [ -f "$2.res" ]; then
-    IFS= read -r resolution < "$2.res" || :
-  else
+  if [ -f "$2.cfg" ]; then
+    while IFS='=' read -r key val || [ -n "$key" ]; do
+      key=${key%%#*}
+      val=${val%%#*}
+      key=$(printf '%s' "$key" | tr -d ' \t\r\n')
+      val=$(printf '%s' "$val" | tr -d ' \t\r\n')
+      case "$key" in
+        resolution) resolution=$val ;;
+        fps) cfg_fps=$val ;;
+      esac
+    done < "$2.cfg"
+  fi
+  if [ -z "$resolution" ]; then
     filename=${2##*/}
     case "$filename" in
       *96[xX]65*) resolution=96x65 ;;
@@ -76,15 +87,24 @@ if [ "$1" = "-jar" ] && [ "$WIDTH" = 96 ] && [ "$HEIGHT" = 65 ]; then
   case "${2##*/}" in *'[arrows]'*|*'[ARROWS]'*) DPAD=arrows ;; esac
 fi
 case "$2" in *'[log]'*|*'[LOG]'*) LOGKEYS=1 ;; esac
-MAXFPS=0
-if [ "$LOG_TIPO" = "JAR" ]; then
-  case "${LOG_ARQUIVO##*/}" in
-    *15[fF][pP][sS]*) MAXFPS=15 ;;
-    *20[fF][pP][sS]*) MAXFPS=20 ;;
-    *30[fF][pP][sS]*) MAXFPS=30 ;;
-    *40[fF][pP][sS]*) MAXFPS=40 ;;
-    *60[fF][pP][sS]*) MAXFPS=60 ;;
-  esac
+MAXFPS=
+cfg_fps=${cfg_fps%[fF][pP][sS]}
+case "$cfg_fps" in
+  '') ;;
+  *[!0-9]*) echo "Invalid fps in .cfg; ignoring" >&2 ;;
+  *) MAXFPS=$cfg_fps ;;
+esac
+if [ -z "$MAXFPS" ]; then
+  MAXFPS=0
+  if [ "$LOG_TIPO" = "JAR" ]; then
+    case "${LOG_ARQUIVO##*/}" in
+      *15[fF][pP][sS]*) MAXFPS=15 ;;
+      *20[fF][pP][sS]*) MAXFPS=20 ;;
+      *30[fF][pP][sS]*) MAXFPS=30 ;;
+      *40[fF][pP][sS]*) MAXFPS=40 ;;
+      *60[fF][pP][sS]*) MAXFPS=60 ;;
+    esac
+  fi
 fi
 JLP=$MIDPATH_HOME/dist
 CLASS=org.thenesis.midpath.main.MIDletLauncherSE

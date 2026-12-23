@@ -46,11 +46,15 @@ recognized resolution, the default is 176x221.
 240x320 filename detection is available, though display at that resolution
 still needs confirmation on the console.
 
-Optionally, create a file next to the JAR with the same name plus .res, for
-example "My_game.jar.res", containing only 96x65 or another supported
-resolution. This file takes priority over the resolution in the filename.
-Remove or fix the .res file to go back to selecting the resolution via the
-JAR filename.
+Optionally, create a config file next to the JAR with the same name plus .cfg,
+for example "My_game.jar.cfg", using key=value lines:
+
+  resolution=96x65
+  fps=15
+
+Values in the .cfg file take priority over the JAR filename (either key can be
+omitted to fall back to filename detection for that setting). Remove or edit
+the .cfg file to go back to selecting options via the JAR filename.
 
 FPS LIMIT
 
@@ -58,8 +62,8 @@ To limit frame presentation, include "15fps", "20fps", "30fps", "40fps", or
 "60fps" (case-insensitive, without space) in the JAR filename, for example
 "My_game_96x65_15fps.jar". Remove the text to disable it. This option works
 at recognized resolutions. In games with an independent timer, the limit may
-reduce the frame rate without changing game speed. If a .jar.res file exists,
-rename it to match the JAR filename.
+reduce the frame rate without changing game speed. If a .jar.cfg file exists,
+rename it to match the JAR filename (or set fps=<value> inside it).
 
   - Uncapped (0, default): Best when a game has its own frame/simulation timer
     or is already CPU-bound.

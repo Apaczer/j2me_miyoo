@@ -76,3 +76,11 @@ Porting to Bittboy: pthalin (github.com/pthalin)
 Changes (Nokia OTT, expand resolutions): EddieChris (https://github.com/EddieChris)
 Icon by: MediaDesign (https://www.deviantart.com/mediadesign)
 ```
+
+## License
+
+Combined distributions of this project are governed by **GNU GPLv2**:
+
+* **MIDPath**: GPLv2 (see [midpath/COPYING](midpath/COPYING) and [midpath/LICENSE](midpath/LICENSE) for third-party library licenses: `escher-cldc` BSD-3-Clause, `jlayerme-cldc` LGPL-2.1+, `jorbis-cldc` LGPL-2+, `kxml2-2.3.0.jar` MIT)
+* **phoneME Advanced MR2**: GPLv2 (see [phoneme_advanced_mr2/legal/license.txt](phoneme_advanced_mr2/legal/license.txt))
+* **GNU Classpath 0.99**: GPLv2+ with the GNU Classpath linking exception (see [classpath-0.99/COPYING](classpath-0.99/COPYING) and [classpath-0.99/LICENSE](classpath-0.99/LICENSE))

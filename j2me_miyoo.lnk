@@ -4,4 +4,5 @@ icon=/mnt/emus/j2me_miyoo/icon.png
 exec=/mnt/emus/j2me_miyoo/bin/runjar.sh
 manual=/mnt/emus/j2me_miyoo/j2me_miyoo.man.txt
 selectordir=/mnt/roms/JAVA
+selectorfilter=.jar
 
